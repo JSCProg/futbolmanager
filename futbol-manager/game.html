@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presidente de Club ⚽ — Partida en curso</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="screen-game" class="screen active">
+
+  <header id="top-bar">
+    <div class="club-info">
+      <span id="club-name-display">Club</span>
+      <span id="season-display">Temporada 1/15</span>
+    </div>
+    <div class="stats-bar">
+      <div class="stat" title="Hinchada"><span class="stat-icon">❤️</span><div class="stat-bar-bg"><div class="stat-bar-fill fill-red" id="bar-hinchada"></div></div><span id="val-hinchada">50</span></div>
+      <div class="stat" title="Dinero"><span class="stat-icon">💰</span><span id="val-dinero">$0</span></div>
+      <div class="stat" title="Reputación"><span class="stat-icon">👔</span><div class="stat-bar-bg"><div class="stat-bar-fill fill-blue" id="bar-reputacion"></div></div><span id="val-reputacion">50</span></div>
+      <div class="stat" title="Calidad del plantel"><span class="stat-icon">⚽</span><div class="stat-bar-bg"><div class="stat-bar-fill fill-green" id="bar-calidad"></div></div><span id="val-calidad">50</span></div>
+      <div class="stat" title="Posición en la liga"><span class="stat-icon">📍</span><span id="val-posicion">-</span></div>
+    </div>
+  </header>
+
+  <nav id="main-nav">
+    <button class="nav-btn active" data-tab="club">🏟️ CLUB</button>
+    <button class="nav-btn" data-tab="liga">⚽ LIGA</button>
+    <button class="nav-btn" data-tab="fichajes">🛒 FICHAJES</button>
+    <button class="nav-btn" data-tab="casino">🎰 CASINO</button>
+    <button class="nav-btn" data-tab="noticias">📰 NOTICIAS</button>
+    <button class="nav-btn" data-tab="stats">📊 ESTADÍSTICAS</button>
+  </nav>
+
+  <main id="tab-content"></main>
+
+  <div id="action-footer">
+    <button class="btn btn-big btn-primary" id="btn-continue-flow">CONTINUAR ▶️</button>
+  </div>
+</div>
+
+<!-- ===================== MODAL GENERAL (eventos, decisiones, minijuegos, noticias) ===================== -->
+<div id="modal-overlay" class="hidden">
+  <div id="modal-box">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- Orden de carga: utilidades y datos primero, luego motor, luego UI, luego flujo, luego init -->
+<script src="js/utils.js"></script>
+<script src="js/data-teams.js"></script>
+<script src="js/data-players.js"></script>
+<script src="js/data-events.js"></script>
+<script src="js/game-state.js"></script>
+<script src="js/league-engine.js"></script>
+<script src="js/transfers.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/casino.js"></script>
+<script src="js/libertadores.js"></script>
+<script src="js/decisions.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/season-flow.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

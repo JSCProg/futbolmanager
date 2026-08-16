@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presidente de Club ⚽</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== PANTALLA DE INICIO ===================== -->
+<div id="screen-start" class="screen active">
+  <div class="start-box">
+    <h1>🏆 PRESIDENTE DE CLUB 🏆</h1>
+    <p class="subtitle">Dirigí tu club de fútbol argentino durante 15 temporadas</p>
+
+    <div id="continue-box" class="hidden">
+      <button class="btn btn-big btn-green" id="btn-continue">▶️ CONTINUAR PARTIDA</button>
+    </div>
+
+    <div class="new-game-box">
+      <label>Tu nombre de presidente:</label>
+      <input type="text" id="input-president-name" placeholder="Juan Pérez" maxlength="20">
+
+      <label>Elegí tu club:</label>
+      <select id="input-club-select"></select>
+
+      <button class="btn btn-big btn-primary" id="btn-new-game">🆕 NUEVA PARTIDA</button>
+    </div>
+    <p class="footer-note">Guardado automático en tu navegador (localStorage)</p>
+  </div>
+</div>
+
+<!-- ===================== PANTALLA FINAL DE CARRERA ===================== -->
+<div id="screen-end" class="screen">
+  <div class="end-box">
+    <h1 id="end-title">FIN DE LA CARRERA</h1>
+    <div id="end-summary"></div>
+    <button class="btn btn-big btn-primary" id="btn-restart">🔄 EMPEZAR NUEVA CARRERA</button>
+  </div>
+</div>
+
+<!-- Solo lo necesario para esta pantalla: datos de equipos, estado/guardado y utilidades -->
+<script src="js/utils.js"></script>
+<script src="js/data-teams.js"></script>
+<script src="js/data-players.js"></script>
+<script src="js/game-state.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>

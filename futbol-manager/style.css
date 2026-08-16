@@ -1,0 +1,197 @@
+:root{
+  --azul: #0a3d7a;
+  --azul-claro: #1565c0;
+  --amarillo: #ffcc00;
+  --verde: #2e7d32;
+  --rojo: #c62828;
+  --negro: #1a1a1a;
+  --gris: #f0f0f0;
+  --card-bg: #ffffff;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, var(--azul) 0%, #062752 100%);
+  min-height:100vh;
+  color:#222;
+}
+
+.screen{display:none;}
+.screen.active{display:block;}
+.hidden{display:none !important;}
+
+/* ============ PANTALLA INICIO ============ */
+#screen-start{
+  display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;
+}
+#screen-start.active{display:flex;}
+.start-box{
+  background:var(--card-bg); border-radius:16px; padding:30px; max-width:480px; width:100%;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4); text-align:center;
+}
+.start-box h1{color:var(--azul); font-size:1.8em; margin-bottom:8px;}
+.subtitle{color:#555; margin-bottom:20px; font-size:0.95em;}
+.new-game-box{display:flex; flex-direction:column; gap:8px; text-align:left; margin-top:15px;}
+.new-game-box label{font-weight:bold; font-size:0.9em; color:var(--azul); margin-top:8px;}
+.new-game-box input, .new-game-box select{
+  padding:10px; border-radius:8px; border:2px solid #ccc; font-size:1em;
+}
+.footer-note{margin-top:15px; font-size:0.8em; color:#888;}
+#continue-box{margin-bottom:15px;}
+
+/* ============ BOTONES ============ */
+.btn{
+  border:none; border-radius:10px; padding:12px 18px; font-size:1em; font-weight:bold;
+  cursor:pointer; transition:transform 0.1s, filter 0.15s; margin:4px;
+}
+.btn:hover{filter:brightness(1.1);}
+.btn:active{transform:scale(0.97);}
+.btn-big{width:100%; padding:14px; font-size:1.05em; margin-top:10px;}
+.btn-primary{background:var(--amarillo); color:var(--negro);}
+.btn-green{background:var(--verde); color:white;}
+.btn-red{background:var(--rojo); color:white;}
+.btn-blue{background:var(--azul-claro); color:white;}
+.btn-gray{background:#999; color:white;}
+.btn-outline{background:white; border:2px solid var(--azul-claro); color:var(--azul-claro);}
+
+/* ============ TOP BAR ============ */
+#top-bar{
+  background:var(--negro); color:white; padding:10px 15px;
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;
+}
+.club-info{display:flex; flex-direction:column; font-weight:bold;}
+#club-name-display{font-size:1.2em; color:var(--amarillo);}
+#season-display{font-size:0.8em; color:#ccc;}
+.stats-bar{display:flex; flex-wrap:wrap; gap:14px; align-items:center;}
+.stat{display:flex; align-items:center; gap:5px; font-size:0.85em; font-weight:bold;}
+.stat-bar-bg{width:50px; height:8px; background:#444; border-radius:4px; overflow:hidden;}
+.stat-bar-fill{height:100%; transition:width 0.3s;}
+.fill-red{background:#e53935;}
+.fill-blue{background:#42a5f5;}
+.fill-green{background:#66bb6a;}
+
+/* ============ NAV ============ */
+#main-nav{
+  display:flex; overflow-x:auto; background:var(--azul); border-bottom:3px solid var(--amarillo);
+}
+.nav-btn{
+  flex:1; min-width:100px; background:none; border:none; color:white; padding:12px 6px;
+  font-weight:bold; font-size:0.85em; cursor:pointer; border-bottom:4px solid transparent;
+  white-space:nowrap;
+}
+.nav-btn:hover{background:rgba(255,255,255,0.1);}
+.nav-btn.active{border-bottom:4px solid var(--amarillo); background:rgba(255,255,255,0.08); color:var(--amarillo);}
+
+/* ============ MAIN CONTENT ============ */
+#tab-content{
+  max-width:900px; margin:0 auto; padding:16px 12px 90px 12px;
+}
+.card{
+  background:var(--card-bg); border-radius:12px; padding:16px; margin-bottom:14px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+.card h2{color:var(--azul); margin-bottom:8px; font-size:1.15em;}
+.card h3{color:var(--azul-claro); margin-bottom:6px; font-size:1em;}
+.card p{margin-bottom:6px; line-height:1.4;}
+.badge{
+  display:inline-block; padding:3px 8px; border-radius:12px; font-size:0.75em; font-weight:bold;
+  background:var(--amarillo); color:var(--negro); margin-left:6px;
+}
+.badge-red{background:var(--rojo); color:white;}
+.badge-green{background:var(--verde); color:white;}
+
+/* Tabla de posiciones */
+table{width:100%; border-collapse:collapse; font-size:0.85em;}
+th, td{padding:6px 8px; text-align:left; border-bottom:1px solid #eee;}
+th{background:var(--azul); color:white;}
+tr.my-team{background:#fff3cd; font-weight:bold;}
+tr.descenso{background:#ffcdd2;}
+
+/* Jugadores */
+.player-row{
+  display:flex; justify-content:space-between; align-items:center; padding:8px 6px;
+  border-bottom:1px solid #eee; flex-wrap:wrap; gap:6px;
+}
+.player-info{flex:1; min-width:150px;}
+.player-name{font-weight:bold;}
+.player-meta{font-size:0.8em; color:#666;}
+
+/* Footer de acción */
+#action-footer{
+  position:fixed; bottom:0; left:0; right:0; background:var(--negro); padding:10px 15px;
+  box-shadow:0 -3px 10px rgba(0,0,0,0.3);
+}
+#action-footer .btn{margin:0; width:100%; max-width:900px; margin:0 auto; display:block;}
+
+/* ============ MODAL ============ */
+#modal-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,0.75); display:flex; align-items:center; justify-content:center;
+  z-index:999; padding:16px;
+}
+#modal-box{
+  background:var(--card-bg); border-radius:14px; padding:20px; max-width:560px; width:100%;
+  max-height:88vh; overflow-y:auto; box-shadow:0 10px 50px rgba(0,0,0,0.5);
+}
+.modal-title{color:var(--azul); font-size:1.2em; margin-bottom:10px; font-weight:bold;}
+.modal-text{margin-bottom:16px; line-height:1.5;}
+.option-btn{
+  display:block; width:100%; text-align:left; background:var(--gris); border:2px solid transparent;
+  border-radius:10px; padding:12px; margin-bottom:8px; cursor:pointer; font-size:0.95em;
+}
+.option-btn:hover{border-color:var(--azul-claro); background:#e3f2fd;}
+
+.newspaper{
+  background:#f5f0e1; border:1px solid #ccc; padding:16px; font-family: Georgia, serif; text-align:center;
+  border-radius:6px;
+}
+.newspaper h2{font-family: 'Times New Roman', serif; font-size:1.3em; color:var(--negro); text-transform:uppercase; border-bottom:2px solid var(--negro); padding-bottom:8px; margin-bottom:8px;}
+
+/* minijuegos */
+.minigame-arco{
+  display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin:16px 0;
+}
+.arco-zone{
+  background:#90caf9; border:2px solid var(--azul); border-radius:8px; padding:20px 5px; text-align:center;
+  cursor:pointer; font-size:1.5em;
+}
+.arco-zone:hover{background:var(--amarillo);}
+
+.precision-track{
+  position:relative; height:34px; background:#ccc; border-radius:8px; margin:16px 0; overflow:hidden;
+}
+.precision-zone{position:absolute; top:0; bottom:0; background:#66bb6a;}
+.precision-indicator{position:absolute; top:0; bottom:0; width:6px; background:var(--rojo);}
+
+.polemica-track{
+  position:relative; height:34px; background:linear-gradient(to right, #90caf9, #ffcc00, #e53935);
+  border-radius:8px; margin:16px 0;
+}
+
+/* casino */
+.roulette-numbers{display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px;}
+.roulette-numbers button{width:36px; height:36px; border-radius:6px; border:none; font-size:0.75em; cursor:pointer;}
+.card-hand{display:flex; gap:8px; margin:10px 0; flex-wrap:wrap;}
+.playing-card{
+  background:white; border:1px solid #999; border-radius:6px; width:50px; height:70px;
+  display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.1em;
+}
+.playing-card.red{color:var(--rojo);}
+.playing-card.black{color:#111;}
+
+/* end screen */
+#screen-end{display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;}
+.end-box{background:var(--card-bg); border-radius:16px; padding:30px; max-width:520px; width:100%; text-align:center; box-shadow:0 10px 40px rgba(0,0,0,0.4);}
+#end-title{color:var(--azul); margin-bottom:14px;}
+#end-summary{text-align:left; line-height:1.8; font-size:0.95em;}
+#end-summary .legend{
+  text-align:center; font-size:1.1em; font-weight:bold; color:var(--rojo); margin-top:14px; padding:10px;
+  background:#fff3cd; border-radius:8px;
+}
+
+@media (max-width:600px){
+  .stats-bar{gap:8px; font-size:0.8em;}
+  .stat-bar-bg{width:36px;}
+  .nav-btn{font-size:0.75em; padding:10px 4px;}
+}
